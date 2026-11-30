@@ -1,4 +1,4 @@
-// The Jasmine Thread: a vertical slice. One painted forest, played as one continuous shot, in real time.
+// Ramayana Quest, chapter one, The Jasmine Thread: a vertical slice. One painted forest, played as one continuous shot, in real time.
 //
 //  A (misty dawn): the forest edge, a fallen log, a stream of stepping stones, a rise, the ravine
 //    (climb the giant tree, run the branch, leap to a vine, leap to the far branch), the jasmine on the thorns.
@@ -316,7 +316,7 @@ async function finale() {
   await D.wide(6.5);
   await ui.wait(1.2);
   const secs = Math.round(game.T - game.t0);
-  ui.endEl.innerHTML = `<div class="card"><div class="k">end of the slice</div><h1>The Jasmine Thread</h1><p>The search goes south.</p><div class="stats">${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} · ${game.falls} ${game.falls === 1 ? 'fall' : 'falls'}</div><button id="again">Play again</button></div>`;
+  ui.endEl.innerHTML = `<div class="card"><div class="k">Ramayana Quest · end of chapter one</div><h1>The Jasmine Thread</h1><p>The search goes south.</p><div class="stats">${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} · ${game.falls} ${game.falls === 1 ? 'fall' : 'falls'}</div><button id="again">Play again</button></div>`;
   ui.endEl.classList.add('on');
   document.getElementById('again').onclick = () => location.reload();
   window.__done = { secs, falls: game.falls };

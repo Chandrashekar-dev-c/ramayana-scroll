@@ -10,7 +10,7 @@ export class UI {
     this.hint = d('hint');
     this.fadeEl = d('fade');
     this.pad = d('pad', '<div class="l"><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button></div><div class="r"><div class="ud"><button data-k="up" aria-label="Climb up or use">▲</button><button data-k="down" aria-label="Climb down">▼</button></div><button data-k="jump" class="big" aria-label="Jump">⤒</button></div>');
-    this.startEl = d('start', '<div class="card"><div class="k">a Bhava forest slice</div><h1>The Jasmine Thread</h1><p>Rama searches the forest at first light.</p><button id="go">Begin</button><div class="keys">◀ ▶ run · Space jump (hold for higher) · ▲ ▼ climb · ▲ or E to use</div></div>');
+    this.startEl = d('start', '<div class="card"><div class="k">Chapter one · The Jasmine Thread</div><h1>Ramayana Quest</h1><p>Rama searches the forest at first light.</p><button id="go">Begin</button><div class="keys">◀ ▶ run · Space jump (hold for higher) · ▲ ▼ climb · ▲ or E to use</div></div>');
     this.endEl = d('end');
     this.hud = d('hud');
     this.input = { left: false, right: false, up: false, down: false, jump: false, jumpPressed: false, usePressed: false, any: false };

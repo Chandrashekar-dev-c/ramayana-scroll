@@ -1,4 +1,6 @@
-# The Jasmine Thread
+# Ramayana Quest
+
+Chapter one: **The Jasmine Thread**.
 
 A playable slice of the journey to find Sita, built on the Bhava library: a painted forest at dawn,
 one continuous shot, with a memory of Sita that happens in place and a sunrise as Rama makes his vow.
@@ -13,7 +15,7 @@ for this repository.
 screenshots, all rendered by Bhava from the game itself (`source/test/stills.cjs`, `poster.cjs`,
 `marketing.cjs`; the game stages them with `?poster=key|vow|memory|mist`).
 
-![The Jasmine Thread](marketing/key-art-16x9.jpg)
+![Ramayana Quest](marketing/key-art-16x9.jpg)
 
 `source/` holds the slice's code. Building it needs the Bhava library beside it
 (`BHAVA=path/to/bhava-release node build.mjs`), see `source/README.md`.

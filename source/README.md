@@ -1,4 +1,4 @@
-# The Jasmine Thread · a Bhava forest slice
+# Ramayana Quest · chapter one, The Jasmine Thread
 
 A playable vertical slice that shows how a cinematic side-scroller feels when Bhava renders it live:
 one painted forest, played as one continuous shot, with no loading and no cuts you can see.
