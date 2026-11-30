@@ -17,7 +17,7 @@ h1{font:700 1em Kalam,serif;line-height:1;letter-spacing:.01em;white-space:nowra
 .by{font:600 .16em system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;opacity:.8;margin-top:1.1em}`;
 const page = (W, H, bg, pos, title) => `<!doctype html><html><head><style>${css}</style></head><body><div class="f" style="width:${W}px;height:${H}px">
 <img class="bg" src="${img(bg)}" style="object-position:${pos}"><div class="warm"></div><div class="vig"></div>${title || ''}</div></body></html>`;
-const T = (style, size, align = 'left', sub = 'The Jasmine Thread · a journey to find Sita', by = 'Made with Bhava') =>
+const T = (style, size, align = 'left', sub = 'The Jasmine Thread · a journey to find Sita', by = '') =>
   `<div class="t" style="${style};font-size:${size}px;text-align:${align}"><h1>${align === 'left' ? flower(size * 0.62) + ' ' : ''}Ramayana Quest</h1><div class="sub">${sub}</div>${by ? `<div class="by">${by}</div>` : ''}</div>`;
 const JOBS = [
   ['key-art-16x9.jpg', 1920, 1080, 'p-key.png', '30% 50%', T('right:6%;top:13%', 104, 'right')],
