@@ -438,3 +438,12 @@ function makeBot() {
     out.right = true; return out;
   };
 }
+
+// a game, not a page: double-tap and pinch must not zoom the browser (iOS Safari ignores user-scalable=no)
+{
+  const stop = (e) => e.preventDefault();
+  for (const t of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(t, stop, { passive: false });
+  let lastTap = 0;
+  document.addEventListener('touchend', (e) => { const now = performance.now(); if (now - lastTap < 350 && !e.target.closest('button')) e.preventDefault(); lastTap = now; }, { passive: false });
+  document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+}
