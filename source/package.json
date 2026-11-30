@@ -1,0 +1,11 @@
+{
+  "name": "bhava-forest-slice",
+  "private": true,
+  "type": "module",
+  "description": "The Jasmine Thread: a playable vertical slice built on Bhava (one painted forest, one continuous shot, real time).",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node test/play.cjs"
+  },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}
