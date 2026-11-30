@@ -12,5 +12,5 @@ for this repository.
 `source/` holds the slice's code. Building it needs the Bhava library beside it
 (`BHAVA=path/to/bhava-release node build.mjs`), see `source/README.md`.
 
-The game that was here before is kept in git history under the tag `old-ramayana-scroll`
+The game that was here before is kept in git history on the branch `old-ramayana-scroll`
 and on its other branches.
