@@ -23,15 +23,55 @@ const AUTO = Q.has('auto'), DEBUG = Q.has('debug');
 
 defineMood('fs-memory', { tint: '#ffc48a', alpha: 0.34, blend: 'soft-light', time: 16.4, weather: 'clear', wind: 0.12 });
 
-/* ───────────── the frame: always 2:1, letterboxed, so the level is the same on every screen ───────────── */
+/* ───────────── the frame ─────────────
+   The frame fills the whole screen. The world inside it is always 2:1 (so the level is the same on every
+   screen), scaled to cover the screen and centred: a little of the edges is cropped instead of black bars.
+   A phone held upright still plays in landscape: the frame is turned sideways until the phone is. */
 const fr = document.getElementById('frame'), el = document.getElementById('world');
-function fit() { let w = innerWidth, h = w / 2; if (h > innerHeight) { h = innerHeight; w = h * 2; } fr.style.width = Math.round(w) + 'px'; fr.style.height = Math.round(h) + 'px'; }
-fit(); addEventListener('resize', fit);
+const coarse = matchMedia('(pointer: coarse)').matches;
+let rotated = false;
+function fit(allowTurn = true) {
+  const port = coarse && innerHeight > innerWidth;
+  const VW = port ? innerHeight : innerWidth, VH = port ? innerWidth : innerHeight;
+  fr.style.width = VW + 'px'; fr.style.height = VH + 'px';
+  rotated = port && allowTurn;
+  fr.style.transform = `translate(-50%,-50%)${rotated ? ' rotate(90deg)' : ''}`;
+  const h = Math.round(Math.max(VW / 2, VH)), w = h * 2;
+  el.style.cssText = `position:absolute;inset:auto;width:${w}px;height:${h}px;left:${Math.round((VW - w) / 2)}px;top:${Math.round((VH - h) / 2)}px`;
+}
+fit(false);
 
 quality.LEVELS.high.dpr = 1.5; // phones: a touch softer, much cheaper
 frame.useOwnLoop(gsap);
 
-const world = new World(Bhava, el, { place: 'fs-mist', autoRun: false, pan: false, height: el.clientHeight, quality: 'auto' });
+// phones start in lite (painted world on twos, 1x pixels) instead of switching mid-game, which repaints
+const world = new World(Bhava, el, { place: 'fs-mist', autoRun: false, pan: false, height: el.clientHeight, quality: coarse ? 'lite' : 'auto' });
+{
+  // sizes come from the element's layout box, not its on-screen box (which is turned when the frame is)
+  const box = (n) => () => { const w = n.offsetWidth, h = n.offsetHeight; return { x: 0, y: 0, left: 0, top: 0, width: w, height: h, right: w, bottom: h }; };
+  el.getBoundingClientRect = box(el); world.layers.host.getBoundingClientRect = box(el);
+  fit();
+  // the world's own resize handler throws away the pre-painted sunrise half on every resize (phones fire
+  // resize when the address bar moves): ours repaints only when the size really changed, keeps the
+  // pre-painted half, and never during the close-up cut
+  removeEventListener('resize', world._onResize);
+  let bakedW = el.offsetWidth, rs = 0;
+  const relayout = () => {
+    if (game.cutting) { rs = setTimeout(relayout, 500); return; }
+    const w = el.offsetWidth;
+    if (Math.abs(w / bakedW - 1) < 0.12) return;
+    bakedW = w;
+    world.K = world.layers.size(world.W, world.maxDpr); world.renderer.bakeClouds(); world.bake();
+    if (game.level === LEVELS.A && game.started) world.prebake('fs-sunrise').catch(() => {});
+  };
+  addEventListener('resize', () => { fit(); clearTimeout(rs); rs = setTimeout(relayout, 400); });
+  // a quality switch repaints and drops the pre-painted half: paint it again
+  const resize0 = world.resize.bind(world);
+  world.resize = () => { resize0(); bakedW = el.offsetWidth; if (game.level === LEVELS.A && game.started) world.prebake('fs-sunrise').catch(() => {}); };
+  // remember where the camera was when the painted world was last drawn (it is drawn on twos on phones)
+  const render0 = world.render.bind(world);
+  world.render = () => { render0(); if (world.renderEvery <= 1 || (world._renders || 0) % world.renderEvery === 0) world._drawn = { x: world.cam.x, y: world.cam.y }; };
+}
 world.layers.clockEl.style.display = 'none';
 const ui = new UI(fr);
 
@@ -223,7 +263,7 @@ async function farewell() {
   await ui.wait(1);
   // a close-up hides the turn: the second half of the forest is already painted, so nothing loads
   music.play(null, 2);
-  D.unzoom(); D.suspended = true;
+  D.unzoom(); D.suspended = true; game.cutting = true;
   await world.cut('closeup', {
     on: rama, place: 'fs-sunrise', hold: 6,
     then: () => {
@@ -241,7 +281,7 @@ async function farewell() {
       world.dropPrebaked();
     },
   });
-  D.suspended = false;
+  D.suspended = false; game.cutting = false;
   // the sun comes up with his resolve: the one light change of the slice
   world.setTime(7.6, { over: 9 });
   const resolve = D.shot({ on: rama, zoom: 2.8, dur: 4.5 });
@@ -317,7 +357,7 @@ frame.add({ name: 'pre', update(dt) {
 } });
 frame.add({ name: 'world', update(dt) { world.frame(dt); } });
 frame.add(world.stage._sys);
-frame.add({ name: 'post', update(dt) { cinema.update(dt, game.T); if (DEBUG) hud(); } });
+frame.add({ name: 'post', update(dt) { game.director.applyView(); cinema.update(dt, game.T); if (DEBUG) hud(); } });
 
 let last = performance.now();
 function loop(now) {
@@ -333,6 +373,15 @@ addEventListener('visibilitychange', () => { last = performance.now(); });
 /* ───────────── start ───────────── */
 function begin() {
   if (game.started) return; game.started = true;
+  // phones: go full screen and hold landscape where the browser allows it (Android); elsewhere the
+  // frame is turned sideways by fit() until the phone is
+  if (coarse && !AUTO) {
+    const d = document.documentElement, fs = d.requestFullscreen || d.webkitRequestFullscreen;
+    try {
+      const p = fs && fs.call(d, { navigationUI: 'hide' });
+      Promise.resolve(p).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {});
+    } catch (e) { /* not allowed here */ }
+  }
   sfx.unlock(); forest.start(); forest.set({ wind: 0.35, birds: 0.25 });
   ui.startEl.style.opacity = '0'; ui.startEl.style.pointerEvents = 'none';
   setTimeout(() => ui.startEl.remove(), 1300);

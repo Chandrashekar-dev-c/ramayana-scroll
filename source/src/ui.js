@@ -74,7 +74,7 @@ export class UI {
 export const CSS = (font) => `
 @font-face{font-family:Kalam;font-weight:700;src:url(data:font/woff2;base64,${font}) format('woff2')}
 html,body{margin:0;height:100%;background:#0b0907;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
-#frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;font-family:Georgia,'Times New Roman',serif;color:#fff8ea}
+#frame{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;font-family:Georgia,'Times New Roman',serif;color:#fff8ea}
 #world{position:absolute;inset:0}
 #title{position:absolute;left:0;right:0;top:16%;text-align:center;z-index:20;opacity:0;transition:opacity 1.6s ease;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.6)}
 #title.on{opacity:1}#title h2{font:700 clamp(22px,4.4vw,54px) Kalam,Georgia,serif;margin:0;letter-spacing:.02em}#title p{margin:.3em 0 0;font-size:clamp(11px,1.6vw,18px);font-style:italic;opacity:.9}
@@ -106,5 +106,4 @@ html,body{margin:0;height:100%;background:#0b0907;overflow:hidden;touch-action:n
 .card .stats{font-size:clamp(11px,1.4vw,16px);opacity:.9;margin:0 0 1.2em}
 #hud{position:absolute;left:6px;bottom:6px;z-index:50;font:11px/1.3 monospace;color:#fff;background:rgba(0,0,0,.45);padding:3px 6px;border-radius:4px;display:none;white-space:pre}
 #rotate{display:none}
-@media (orientation:portrait) and (pointer:coarse){#rotate{display:flex;position:fixed;inset:auto 0 6% 0;justify-content:center;z-index:60;color:#f6e6c8;font:700 14px Kalam,Georgia,serif;pointer-events:none}}
 `;

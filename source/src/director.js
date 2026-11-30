@@ -117,36 +117,46 @@ export class Director {
     if (this.shake > 0.05) { this.shakeT += dt * 60; c.x += Math.sin(this.shakeT * 1.7) * this.shake; c.y += Math.cos(this.shakeT * 2.3) * this.shake * 0.6; this.shake *= Math.exp(-dt * 9); }
     c.tx = c.x; c.ty = c.y; // the world's own camera step then has nothing left to ease
     c.apply();
-    this._applyZoom();
   }
   /**
    * Zoom without re-painting anything: the characters' SVG (and its overlay) zoom through the viewBox, so
    * they stay sharp; each painted canvas and the foreground planes scale on the compositor around the
    * frame's centre. Nothing is written while the zoom is 1 (the normal play framing).
    */
-  _applyZoom(force) {
+  _applyZoom(force) { if (force) this.applyView(true); }
+  /**
+   * Called once per frame after the painted world drew (the 'post' system). Two jobs:
+   * 1. zoom without re-painting: the characters' SVG (and its overlay) zoom through the viewBox, so they
+   *    stay sharp; the painted canvases and the foreground planes scale on the compositor around the centre;
+   * 2. on phones the painted world is drawn on twos: on the frames in between, the canvases are shifted by
+   *    how far the camera moved since they were drawn, so the forest never lags (jitters) behind Rama.
+   */
+  applyView(force) {
     const w = this.g.world, c = this.cam, z = this.z, W = w.W, H = w.H;
     if (this.suspended && !force) return;
-    if (z === 1) {
+    const d = w._drawn || c, dx = d.x - c.x, dy = d.y - c.y, still = Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01;
+    if (z === 1 && still) {
       if (this._zv === '' && !force) return;
       this._zv = '';
-      for (const el of this._zoomEls()) { el.style.transform = ''; el.style.transformOrigin = ''; }
+      for (const el of this._zoomEls()) el.style.transform = '';
       this._fade(1);
       c.apply(true);
       return;
     }
     const vw = W / z, vh = H / z, vx = c.x + (W - vw) / 2, vy = c.y + (H - vh) / 2;
-    const key = `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`;
+    const key = `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)} ${dx.toFixed(1)} ${dy.toFixed(1)}`;
     if (key === this._zv && !force) return;
-    const zs = z.toFixed(4), first = this._zv === '';
     this._zv = key;
-    w.stage.setView(+vx.toFixed(1), +vy.toFixed(1), +vw.toFixed(1), +vh.toFixed(1));
-    w.layers.overlay.setAttribute('viewBox', key);
+    if (z !== 1) {
+      w.stage.setView(+vx.toFixed(1), +vy.toFixed(1), +vw.toFixed(1), +vh.toFixed(1));
+      w.layers.overlay.setAttribute('viewBox', `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+    } else c.apply(true);
     // the world's camera thinks its view is unchanged, so it leaves the zoomed viewBox alone
-    for (const el of this._zoomEls()) {
-      if (first) el.style.transformOrigin = '50% 50%';
-      el.style.transform = `scale(${zs})`;
-    }
+    const px = (w.el.clientWidth || W) / W, zs = z.toFixed(4);
+    const lag = still ? '' : ` translate(${(dx * px).toFixed(2)}px,${(dy * px).toFixed(2)}px)`;
+    const cv = w.layers.cv, ci = this.g.cinema;
+    for (const el of [cv.sky, cv.front, cv.fx, cv.light, cv.glow]) { el.style.transformOrigin = '50% 50%'; el.style.transform = `scale(${zs})${lag}`; }
+    for (const el of [ci && ci.shaftEl, ci && ci.fgEl]) if (el) { el.style.transformOrigin = '50% 50%'; el.style.transform = z === 1 ? '' : `scale(${zs})`; }
     // the out-of-focus foreground plants give way, so they never cover a face
     this._fade(Math.max(0.25, 1 - (z - 1) * 1.2));
   }
