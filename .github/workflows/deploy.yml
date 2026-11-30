@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Collect the site
-        run: mkdir -p _site && cp index.html sw.js _site/ && touch _site/.nojekyll
+        run: mkdir -p _site && cp -r index.html sw.js marketing _site/ && touch _site/.nojekyll
       - uses: actions/configure-pages@v5
         with:
           enablement: true

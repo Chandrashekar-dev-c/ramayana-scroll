@@ -391,6 +391,49 @@ document.getElementById('go').onclick = begin;
 addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && ui.startEl.isConnected && ui.startEl.style.opacity !== '0') begin(); });
 { const c = world.cam; c.follow = null; c.manual = true; c.x = c.tx = 0; c.y = c.ty = -430; c.apply(true); }
 if (AUTO) setTimeout(begin, 300);
+// ?poster=key | memory | mist — a still, staged with the game's own world and cast, for marketing images
+const POSTER = Q.get('poster');
+if (POSTER) setTimeout(() => poster(POSTER), 300);
+async function poster(name) {
+  game.started = true; ui.startEl.remove(); player.control = false; player.mode = 'script';
+  game.directing = true;
+  const D = game.director;
+  if (name === 'key' || name === 'vow') {
+    world.setPlace('fs-sunrise');
+    game.level = LEVELS.B;
+    cinema.setLevel(LEVELS.B); cinema.light = 1; cinema.mistK = 0.6;
+    movers = makeMovers(world.stage, LEVELS.B); stepMovers(LEVELS.B, game.T, 0);
+    world.setTime(name === 'key' ? 6.55 : 7.2);
+    player.place(name === 'key' ? 3170 : 3150);
+    rama.setAngle(name === 'key' ? 180 : 45);
+    rama.mix({ veera: 0.6, dhriti: 0.5, karuna: 0.25 });
+    rama.lookAt(rama.x + 400, rama.y - 260);
+    world.place.life.push({ type: 'birds', count: 9, color: 'rgba(30,24,24,.75)' });
+    world.place.life.push({ type: 'petals', count: 26, colors: ['#fffdf2', '#fff0c8'] });
+    D.reset(); D.snap();
+    if (name === 'key') D.shot({ on: () => ({ x: rama.x + 230, y: rama.headPos.y + 10 }), zoom: 1.45, dur: 0.01 });
+    else D.shot({ on: () => ({ x: rama.x + 150, y: rama.headPos.y + 40 }), zoom: 2.6, dur: 0.01 });
+  } else if (name === 'memory') {
+    player.place(3738); rama.face(1);
+    memoryDone = true; jasmine.remove();
+    lightingMood(world, 'fs-memory', { duration: 0.01 });
+    cinema.memory(0.6, 0.01); cinema.light = 1.6; cinema.mistK = 0.3;
+    world.place.life.push({ type: 'petals', count: 60, colors: ['#fffdf2', '#fff0c8', '#f6d0a0'] });
+    sita = world.cast('sita', { character: 'fs-sita', x: 3836, scale: 0.7 });
+    sita.face(-1); sita.hold('flower'); sita.pose('give'); sita.mix({ hasya: 0.5, shringara: 0.6 });
+    rama.mix({ shringara: 0.6, hasya: 0.4 });
+    D.reset(); D.snap();
+    D.shot({ on: () => [rama, sita], zoom: 2.5, dur: 0.01 });
+  } else if (name === 'mist') {
+    player.place(260); rama.face(1);
+    rama.mix({ bhayanaka: 0.5, karuna: 0.5, chinta: 0.6 });
+    rama.lookAt(rama.x + 300, rama.y - 180);
+    D.reset(); D.snap();
+    D.shot({ on: () => ({ x: rama.x + 160, y: rama.headPos.y + 30 }), zoom: 2.1, dur: 0.01 });
+  }
+  await ui.wait(3);
+  window.__posed = true;
+}
 window.game = game; window.Bhava = Bhava; window.setCamTop = setCamTop;
 
 /* ───────────── a self-playing test (?auto): proves the level can be finished ───────────── */
