@@ -143,7 +143,7 @@ async function intro() {
   const c = world.cam;
   c.follow = null; c.manual = true; c.x = c.tx = 0; c.y = c.ty = -430; c.apply(true);
   await ui.wait(0.3);
-  ui.setTitle('The Jasmine Thread', 'Dandaka forest · the morning after she was taken');
+  ui.setTitle('The Jasmine Thread', 'Dandaka forest · the morning after she vanished...');
   music.play('karuna', 4);
   await game.director.crane(() => game.director.target(0, true), AUTO ? 0.5 : 5.2);
   game.directing = true;
@@ -157,7 +157,7 @@ async function intro() {
   await inShot;
   await ui.wait(0.4);
   rama.react('chinta', 0.8);
-  await ui.say(rama, 'Rama', 'Sita...!', { hold: 1.2 });
+  await ui.say(rama, 'Rama', 'Sita! Sita, where are you?!', { hold: 1.7 });
   await ui.wait(0.8);
   // let the moment finish, then ease out to the forest; control comes back as the frame opens
   D.wide(4.5);
@@ -210,7 +210,7 @@ async function remember() {
   await D.shot({ on: sita, zoom: 2.6, dur: 3.2 });
   await ui.wait(0.3);
   sita.react('hasya', 1);
-  await ui.say(sita, 'Sita', 'Too slow, Raghava!', { hold: 0.9 });
+  await ui.say(sita, 'Sita', 'Catch me if you can, Raghava! Or is that bow slowing you down?', { hold: 1.4 });
   // across to him, slowly, as the smile reaches his face
   const smile = D.shot({ on: rama, zoom: 2.6, dur: 3 });
   await ui.wait(1);
@@ -242,7 +242,7 @@ async function farewell() {
   await ui.wait(0.6);
   await D.shot({ on: sita, zoom: 3.0, dur: 3.2 });
   await ui.wait(0.3);
-  await ui.say(sita, 'Sita', 'In any forest, I would know your footsteps.', { hold: 1.4 });
+  await ui.say(sita, 'Sita', 'Hide in any forest in the world, and I\'d still know your footsteps by heart.', { hold: 1.9 });
   const answer = D.shot({ on: rama, zoom: 3.0, dur: 3.2 });
   await ui.wait(0.8);
   rama.mix({ shringara: 0.6, hasya: 0.4 });
@@ -258,7 +258,7 @@ async function farewell() {
   const alone = D.shot({ on: rama, zoom: 1, dur: 5.5 });
   await ui.wait(2.2);
   rama.pose('stand');
-  await ui.say(rama, 'Rama', 'Sita...', { hold: 1.2 });
+  await ui.say(rama, 'Rama', 'Wait... don\'t go. Not again.', { hold: 1.7 });
   await alone;
   await ui.wait(1);
   // a close-up hides the turn: the second half of the forest is already painted, so nothing loads
@@ -291,7 +291,7 @@ async function farewell() {
   await ui.wait(2.6);
   rama.react('veera', 0.7);
   await resolve;
-  await ui.say(rama, 'Rama', 'I will find you.', { hold: 1.2 });
+  await ui.say(rama, 'Rama', 'However far, whatever it takes... I will find you.', { hold: 1.7 });
   rama.mix({ veera: 0.45, dhriti: 0.5, karuna: 0.2 });
   await ui.wait(1.2);
   D.wide(4.5);
@@ -309,14 +309,14 @@ async function finale() {
   await ui.wait(0.5);
   await D.shot({ on: rama, zoom: 2.7, dur: 3.8 });
   await ui.wait(0.6);
-  await ui.say(rama, 'Rama', 'Wherever you are, Sita... I am coming.', { hold: 1.6 });
+  await ui.say(rama, 'Rama', 'Hold on, Sita. Past every river, over every mountain... I\'m coming for you!', { hold: 2.1 });
   await ui.wait(1.2);
   rama.angleMode = 'auto';
   // and the camera lets go of him, out to the whole valley he has to cross
   await D.wide(6.5);
   await ui.wait(1.2);
   const secs = Math.round(game.T - game.t0);
-  ui.endEl.innerHTML = `<div class="card"><div class="k">Ramayana Quest · end of chapter one</div><h1>The Jasmine Thread</h1><p>The search goes south.</p><div class="stats">${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} · ${game.falls} ${game.falls === 1 ? 'fall' : 'falls'}</div><button id="again">Play again</button></div>`;
+  ui.endEl.innerHTML = `<div class="card"><div class="k">Ramayana Quest · end of chapter one</div><h1>The Jasmine Thread</h1><p>And so, the journey south begins...</p><div class="stats">${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} · ${game.falls} ${game.falls === 1 ? 'fall' : 'falls'}</div><button id="again">Play again</button></div>`;
   ui.endEl.classList.add('on');
   document.getElementById('again').onclick = () => location.reload();
   window.__done = { secs, falls: game.falls };
