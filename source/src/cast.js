@@ -1,14 +1,13 @@
 // The slice's cast: Rama in exile (matted hair, bark cloth, bow and quiver), and Sita as she is in his memory.
 // Built on the library's own Rama and Sita: same cute v1 face, the same Indian eyes and bow brows.
 import * as Bhava from 'bhava/index.js';
+import './rama-painted.js';
 const { CHARACTERS, defineCharacter, defineProp, el } = Bhava;
 
 const bark = { lower: '#a8784a', lowerTrim: '#5e3e22', drape: '#8a5a34', drapeTrim: '#c9a25a' };
+// Rama is drawn from his painted 3D model (src/rama-painted.js, made by Bhava's tools/model-to-shapes)
 defineCharacter('fs-rama', {
-  ...CHARACTERS.rama, name: 'Rama', pose: 'stand',
-  palette: { ...CHARACTERS.rama.palette, ...bark, metal: '#c9a25a' },
-  parts: { ...CHARACTERS.rama.parts, headwear: 'jata', hairBack: 'long', faceMark: 'vaishnava' },
-  jewellery: ['sacredThread', 'beads'],
+  ...CHARACTERS['rama-painted'], name: 'Rama', pose: 'stand',
   personality: { ...CHARACTERS.rama.personality, mood: 'karuna', moodIntensity: 0.3 },
 });
 defineCharacter('fs-sita', {
