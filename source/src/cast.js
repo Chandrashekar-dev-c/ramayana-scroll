@@ -28,3 +28,8 @@ defineProp('jasmine', (g) => {
     el('circle', { cx: x, cy: y, r: 1, fill: '#f2d06a' }, g);
   }
 });
+
+// The painted cast: the same Bhava figures, drawn as the user's paintings (src/painted/). The hidden
+// Bhava figure drives motion and the live face; the painting keeps its own forehead mark and nose.
+defineCharacter('pt-rama', { ...CHARACTERS['fs-rama'], parts: { ...CHARACTERS['fs-rama'].parts, faceMark: 'none' } });
+defineCharacter('pt-sita', { ...CHARACTERS['fs-sita'], parts: { ...CHARACTERS['fs-sita'].parts, faceMark: 'none' } });

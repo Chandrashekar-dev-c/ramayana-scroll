@@ -1,0 +1,124 @@
+{
+ "char": "sita",
+ "version": 1,
+ "standin": true,
+ "limits": {
+  "shoulder": 25,
+  "elbow": 60,
+  "hip": 35,
+  "knee": 60,
+  "neck": 12,
+  "shrug": 2.5
+ },
+ "faceStyle": {
+  "lineK": 0.42,
+  "eyeScale": 0.78,
+  "blush": 0.35,
+  "iris": "#5a3a26"
+ },
+ "cels": {
+  "front": {
+   "src": "sita-front.png",
+   "size": [
+    385,
+    864
+   ],
+   "facing": "front",
+   "ground": [
+    192,
+    844
+   ],
+   "height": 824,
+   "face": {
+    "eyes": [
+     [
+      170,
+      117
+     ],
+     [
+      210,
+      117
+     ]
+    ],
+    "mouth": [
+     190,
+     150
+    ],
+    "profile": false,
+    "ownNose": true
+   },
+   "joints": {
+    "pelvis": [
+     192,
+     430
+    ],
+    "neck": [
+     192,
+     190
+    ],
+    "shoulderR": [
+     110,
+     280
+    ],
+    "shoulderL": [
+     275,
+     280
+    ]
+   },
+   "layers": [],
+   "sockets": {
+    "handR": [
+     35,
+     480
+    ],
+    "handL": [
+     345,
+     480
+    ],
+    "back": [
+     192,
+     300
+    ]
+   },
+   "note": "whole painting: the layered front rig shows arm ghosts on the torso (2026-12-08)"
+  },
+  "side": {
+   "src": "sita-side.png",
+   "size": [
+    261,
+    862
+   ],
+   "facing": "right",
+   "ground": [
+    130,
+    842
+   ],
+   "height": 822,
+   "face": {
+    "eyes": [
+     [
+      192,
+      107
+     ]
+    ],
+    "mouth": [
+     200,
+     142
+    ],
+    "profile": true,
+    "ownNose": true
+   },
+   "joints": {
+    "pelvis": [
+     130,
+     430
+    ],
+    "neck": [
+     170,
+     190
+    ]
+   },
+   "layers": []
+  }
+ }
+}

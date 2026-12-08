@@ -1,0 +1,131 @@
+{
+ "char": "rama",
+ "version": 1,
+ "standin": true,
+ "limits": {
+  "shoulder": 25,
+  "elbow": 60,
+  "hip": 35,
+  "knee": 60,
+  "neck": 12,
+  "shrug": 2.5
+ },
+ "faceStyle": {
+  "lineK": 0.42,
+  "eyeScale": 0.78,
+  "blush": 0.35,
+  "iris": "#5a3a26"
+ },
+ "cels": {
+  "front": {
+   "src": "rama-front.png",
+   "size": [
+    381,
+    938
+   ],
+   "facing": "front",
+   "ground": [
+    190,
+    918
+   ],
+   "height": 898,
+   "face": {
+    "eyes": [
+     [
+      172,
+      151
+     ],
+     [
+      218,
+      151
+     ]
+    ],
+    "mouth": [
+     195,
+     201
+    ],
+    "profile": false,
+    "ownNose": true
+   },
+   "joints": {
+    "pelvis": [
+     190,
+     450
+    ],
+    "neck": [
+     195,
+     250
+    ]
+   },
+   "layers": [
+    {
+     "name": "all",
+     "rect": [
+      0,
+      0,
+      381,
+      938
+     ],
+     "at": [
+      0,
+      0
+     ],
+     "bone": null
+    }
+   ]
+  },
+  "side": {
+   "src": "rama-side.png",
+   "size": [
+    293,
+    942
+   ],
+   "facing": "right",
+   "ground": [
+    146,
+    922
+   ],
+   "height": 902,
+   "face": {
+    "eyes": [
+     [
+      196,
+      150
+     ]
+    ],
+    "mouth": [
+     203,
+     192
+    ],
+    "profile": true,
+    "ownNose": true
+   },
+   "joints": {
+    "pelvis": [
+     150,
+     450
+    ],
+    "neck": [
+     160,
+     250
+    ]
+   },
+   "layers": [
+    {
+     "name": "all",
+     "rect": [
+      0,
+      0,
+      293,
+      942
+     ],
+     "at": [
+      0,
+      0
+     ],
+     "bone": null
+    }
+   ]
+  }
+ }
+}
