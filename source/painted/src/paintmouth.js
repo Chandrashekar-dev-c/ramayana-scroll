@@ -4,7 +4,11 @@
 //   mOpen parts the lips: the lower lip drops (most in the middle, nothing at the corners) and the gap shows the
 //   warm dark inside; mWidth narrows or widens it about its middle.
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const makeCanvas = (w, h) => { if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h); const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+// a scratch canvas; older Safari has OffscreenCanvas without a 2D context, so fall back to a plain canvas
+const makeCanvas = (w, h) => {
+  if (typeof OffscreenCanvas !== 'undefined') { try { const o = new OffscreenCanvas(w, h); if (o.getContext('2d')) return o; } catch (e) { /* use a canvas */ } }
+  const c = document.createElement('canvas'); c.width = w; c.height = h; return c;
+};
 
 /** imgs: { upper, lower } loaded images; meta: rama-mouth.json entry */
 export function makeMouth(imgs, meta) {
