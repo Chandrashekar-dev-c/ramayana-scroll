@@ -13,6 +13,15 @@
 //
 import { BONES, BONE_ORDER, LIMITS, boneOfKey, clampBend, motionToScreen, jointAngles, liveBend } from './rig-map.js';
 import { drawFeatures, liveFace, FEATURE_STYLES } from './paintfeatures.js';
+import { drawRamaFeatures, RAMA_STYLE } from './face-rama.js';
+import { RAMA_EYES, SITA_EYES, RAMA_MOUTHS } from './peyes/index.js';
+// Rama's approved face (face-rama thread): eyes cut from his painted references; the traced eye until they load
+const RAMA_ST = { ...RAMA_STYLE };
+RAMA_EYES.then((E) => { RAMA_ST.paintedEyes = E; }).catch(() => {});
+RAMA_MOUTHS.then((M) => { RAMA_ST.paintedMouths = M; }).catch(() => {});
+// Sita's approved eyes (sita-face thread): cut from her painted references; the drawn eye until they load
+let SITA_PE = null; const sitaLooks = [];
+SITA_EYES.then((E) => { SITA_PE = E; for (const L of sitaLooks) L.featureStyle.paintedEyes = E; }).catch(() => {});
 
 const jointOfKey = (k) => ({ armL: 'shoulderL', armR: 'shoulderR' })[k] || k;
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -221,6 +230,7 @@ export class PaintedLook {
     this.live = o.live ?? 1;
     const who = (o.character || '').replace(/^pt-/, '');
     this.featureStyle = { ...(FEATURE_STYLES[who] || FEATURE_STYLES.rama), ...(rig.featureStyle || {}), ...(o.featureStyle || {}) };
+    if (who === 'sita') { if (SITA_PE) this.featureStyle.paintedEyes = SITA_PE; else sitaLooks.push(this); }
     this.visible = true;
     this.stats = { tris: 0, ms: 0 };
     this._measure(o.Bhava);
@@ -349,7 +359,8 @@ export class PaintedLook {
     const ST = this.featureStyle; if (!ST) return;
     const H = B.head || B.root;
     ctx.save(); ctx.transform(H.a, H.b, H.c, H.d, H.e, H.f);
-    drawFeatures(ctx, F, cel.facing, liveFace(this.f, this._t || 0), ST);
+    const st = liveFace(this.f, this._t || 0);
+    if (!(F.rama && F.fit && drawRamaFeatures(ctx, F, cel.facing, st, RAMA_ST))) drawFeatures(ctx, F, cel.facing, st, ST);
     ctx.restore();
   }
 }

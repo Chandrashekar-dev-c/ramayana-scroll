@@ -2,7 +2,7 @@
 # The reference faces (pieces/<char>/<view>/*-face-ref-head-painted-face.png) are measured by hand below.
 # For each head (reference and cel) the face's skin is flood-filled from a cheek seed: its box (hairline,
 # chin, sides; or nose tip in profile) maps reference points onto the cel. Writes painted/rigs/face-fit.json.
-import json, os, sys, numpy as np, cv2
+import json, sys, numpy as np, cv2
 from PIL import Image
 ART = os.environ.get('ART_PIECES', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../bhava/art/pieces'))
 REF = {  # reference landmarks in the reference image's pixels

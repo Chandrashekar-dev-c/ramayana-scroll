@@ -2,7 +2,7 @@
 #  - nose (front, 3/4): cut from the reference face, its skin shifted to the cel's skin, feathered in
 #  - nama on side views: the tilak painted on the side of Rama's head is taken out (inpainted with skin);
 #    in profile the reference shows only a sliver of it at the brow's edge
-import os, numpy as np, cv2
+import numpy as np, cv2
 from PIL import Image
 ART = os.environ.get('ART_PIECES', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../bhava/art/pieces'))
 REFIMG = {('rama', 'front'): 'front/rama-front', ('rama', 'q'): 'three-quarter/rama-3q', ('sita', 'front'): 'front/sita-front', ('sita', 'q'): 'three-quarter/sita-3q'}
