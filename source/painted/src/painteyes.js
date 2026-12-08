@@ -7,8 +7,9 @@
 // moves inside the opening. Coordinates are the reference image's pixels; the fitted eye on a cel
 // (fit.eyes[i], fit.eyeW[i]) places them.
 
+// a scratch canvas; older Safari has OffscreenCanvas without a 2D context, so fall back to a plain canvas
 const makeCanvas = (w, h) => {
-  if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h);
+  if (typeof OffscreenCanvas !== 'undefined') { try { const o = new OffscreenCanvas(w, h); if (o.getContext('2d')) return o; } catch (e) { /* use a canvas */ } }
   const c = document.createElement('canvas'); c.width = w; c.height = h; return c;
 };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

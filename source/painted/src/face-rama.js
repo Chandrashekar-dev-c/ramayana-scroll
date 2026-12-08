@@ -245,7 +245,7 @@ function eyeOf(ctx, ST, key, tpl, e, d, st) {
   // show white past the lid); turning the head does the looking back
   if (tpl === 'side' && st.gx && st.gx * d < 0) st = { ...st, gx: 0 };
   if (e.rot) { ctx.save(); ctx.translate(e.c[0], e.c[1]); ctx.rotate(e.rot * Math.PI / 180); ctx.translate(-e.c[0], -e.c[1]); }
-  if (PE && st.open >= 0.3) drawPaintedEye(ctx, PE, e.c[0], e.c[1], e.w, d < 0, st, e.sq || 1);
+  if (PE && st.open >= 0.14) drawPaintedEye(ctx, PE, e.c[0], e.c[1], e.w, d < 0, st, e.sq || 1);
   else {
     ctx.save();
     if (tpl === 'qF') { // the shut far eye stops at the nose-bridge line, as the open one does
@@ -262,8 +262,14 @@ function eyeOf(ctx, ST, key, tpl, e, d, st) {
  * Paint Rama's features. ctx maps cel pixels to the canvas; F the cel's face marks with F.fit (facefit.py)
  * and F.rama (rama_fit.py: skin clip polygon + eye placement); facing 'front' | 'right' | 'left'.
  */
-export function drawRamaFeatures(ctx, F, facing, st, ST = RAMA_STYLE) {
+export function drawRamaFeatures(ctx, F, facing, st0, ST = RAMA_STYLE) {
   const d = facing === 'left' ? -1 : 1, fit = F.fit, R = F.rama;
+  // Bhava's face state is in its own units: browInner about -8..8 and browY -7..3 (px on Bhava's small
+  // vector head). Map both to -1..1 so a sad or angry brow lifts or drops by a believable amount on the
+  // painted face. A lowered lid (sad 0.5, angry 0.72) eases toward open, so a heavy mood still shows the
+  // painted eye; a blink still closes it fully.
+  const st = { ...st0, browInner: clamp((st0.browInner || 0) / 8, -1, 1), browY: clamp((st0.browY || 0) / 7, -1, 0.5),
+    browAsym: clamp((st0.browAsym || 0) / 4, -1, 1), open: st0.open < 1 ? 1 - (1 - Math.max(0, st0.open)) ** 1.5 : st0.open };
   if (!fit || !R) return false;
   ctx.save();
   if (R.skin && R.skin.length > 2) { const c = new Path2D(); c.moveTo(...R.skin[0]); for (const p of R.skin) c.lineTo(...p); c.closePath(); ctx.clip(c); }
@@ -280,7 +286,7 @@ export function drawRamaFeatures(ctx, F, facing, st, ST = RAMA_STYLE) {
     ctx.restore(); return true;
   }
   R.eyes.forEach((e, i) => {
-    const far = e.tpl === 'qF', asym = (i === 0 ? 1 : -1) * st.browAsym * 0.012 * u;
+    const far = e.tpl === 'qF', asym = (i === 0 ? 1 : -1) * st.browAsym * 0.04 * u;
     if (R.brows) browStroke(ctx, R.brows[i].pts, R.brows[i].w, by + asym, -st.browInner * 0.1 * u, ST.brow, R.brows[i].hold);
     else { const br = fit.brows[i]; brow(ctx, up(br[0], by + asym - st.browInner * 0.022 * u), up(br[1], by + asym), ST.browT * 2 * fit.eyeW[0] * (far ? 0.85 : 1), ST.brow); }
     eyeOf(ctx, ST, e.tpl === 'front' ? (i ? 'frontR' : 'front') : e.tpl === 'qN' ? 'qNear' : 'qFar', e.tpl, e, d, st);
