@@ -1,0 +1,64 @@
+{
+  "name": "bhava-js",
+  "version": "1.0.0",
+  "description": "Expressive hand-drawn characters driven by rasa emotions: drawn front, 3/4, side and back views, cloth and hair physics, strikes, game fighters, crowds and painted watercolour worlds. Engine-agnostic.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./world": {
+      "types": "./types/world.d.ts",
+      "default": "./src/bhava-world.js"
+    },
+    "./ravana": {
+      "types": "./types/ravana.d.ts",
+      "default": "./src/addons/bhava-ravana.js"
+    },
+    "./src/*": "./src/*",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "dist",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "npx --yes serve .",
+    "test": "node scripts/build.mjs && tsc -p test/types/tsconfig.json && node test/smoke.mjs",
+    "types": "tsc -p test/types/tsconfig.json"
+  },
+  "keywords": [
+    "animation",
+    "character",
+    "2d",
+    "svg",
+    "canvas",
+    "webgl",
+    "game",
+    "emotion",
+    "rasa",
+    "navarasa",
+    "ramayana"
+  ],
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "perfect-freehand": "^1.2.3",
+    "roughjs": "^4.6.6",
+    "simplex-noise": "^4.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  },
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}

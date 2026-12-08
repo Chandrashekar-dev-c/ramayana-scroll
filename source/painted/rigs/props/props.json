@@ -1,0 +1,269 @@
+{
+ "format": "bhava-props/1",
+ "props": {
+  "bow-strung": {
+   "id": "15a",
+   "file": "bow-strung.webp",
+   "size": [
+    177,
+    1076
+   ],
+   "views": [
+    "side",
+    "front",
+    "three-quarter"
+   ],
+   "points": {
+    "grip": [
+     42,
+     550
+    ],
+    "tipTop": [
+     146,
+     7
+    ],
+    "tipBottom": [
+     148,
+     1070
+    ],
+    "nockTop": [
+     161,
+     78
+    ],
+    "nockBottom": [
+     161,
+     1000
+    ]
+   },
+   "axis": [
+    "tipBottom",
+    "tipTop"
+   ],
+   "length": 0.7,
+   "string": {
+    "file": "bow-strung-nostring.png",
+    "from": "nockTop",
+    "to": "nockBottom",
+    "color": "#6b645b",
+    "width": 2.4,
+    "note": "Use the no-string file and draw the string live (two lines through a pull point) to draw the bow. The painted file has the straight string baked in."
+   },
+   "attach": {
+    "hand": {
+     "point": "grip",
+     "angle": -90,
+     "follow": "world",
+     "layer": "under-hand",
+     "flipWithFacing": true,
+     "note": "string side toward the body: mirror the PNG for a character facing right"
+    },
+    "back": {
+     "point": "grip",
+     "angle": -60,
+     "follow": "bone",
+     "bone": "chest",
+     "layer": "behind-body"
+    }
+   },
+   "paintedFor": "left"
+  },
+  "bow-edge-on": {
+   "id": "15b",
+   "file": "bow-edge-on.webp",
+   "size": [
+    71,
+    1069
+   ],
+   "views": [
+    "back",
+    "front"
+   ],
+   "points": {
+    "grip": [
+     37,
+     548
+    ],
+    "tipTop": [
+     30,
+     4
+    ],
+    "tipBottom": [
+     35,
+     1062
+    ]
+   },
+   "axis": [
+    "tipBottom",
+    "tipTop"
+   ],
+   "length": 0.7,
+   "attach": {
+    "hand": {
+     "point": "grip",
+     "angle": -90,
+     "follow": "world",
+     "layer": "under-hand"
+    },
+    "back": {
+     "point": "grip",
+     "angle": -70,
+     "follow": "bone",
+     "bone": "chest",
+     "layer": "over-body",
+     "note": "back view only"
+    }
+   }
+  },
+  "quiver-side": {
+   "id": "15d",
+   "file": "quiver-side.webp",
+   "size": [
+    259,
+    638
+   ],
+   "views": [
+    "side",
+    "three-quarter"
+   ],
+   "points": {
+    "hang": [
+     95,
+     268
+    ],
+    "mouth": [
+     100,
+     195
+    ],
+    "bottom": [
+     60,
+     625
+    ],
+    "strapTop": [
+     172,
+     262
+    ],
+    "strapLow": [
+     110,
+     552
+    ]
+   },
+   "axis": [
+    "bottom",
+    "mouth"
+   ],
+   "length": 0.4,
+   "attach": {
+    "back": {
+     "point": "hang",
+     "angle": -112,
+     "follow": "bone",
+     "bone": "chest",
+     "layer": "behind-body",
+     "flipWithFacing": true
+    }
+   },
+   "paintedFor": "right"
+  },
+  "quiver-back": {
+   "id": "15e",
+   "file": "quiver-back.webp",
+   "size": [
+    244,
+    643
+   ],
+   "views": [
+    "back",
+    "front"
+   ],
+   "points": {
+    "hang": [
+     122,
+     258
+    ],
+    "mouth": [
+     122,
+     205
+    ],
+    "bottom": [
+     122,
+     630
+    ]
+   },
+   "axis": [
+    "bottom",
+    "mouth"
+   ],
+   "length": 0.4,
+   "attach": {
+    "back": {
+     "point": "hang",
+     "angle": -70,
+     "follow": "bone",
+     "bone": "chest",
+     "layer": "over-body",
+     "note": "back view: on top of the body"
+    },
+    "backFromFront": {
+     "point": "hang",
+     "angle": -110,
+     "follow": "bone",
+     "bone": "chest",
+     "layer": "behind-body",
+     "note": "front view: only the arrows show above the shoulder"
+    }
+   }
+  },
+  "arrow": {
+   "id": "15g",
+   "file": "arrow.webp",
+   "size": [
+    868,
+    84
+   ],
+   "views": [
+    "side",
+    "any"
+   ],
+   "points": {
+    "nock": [
+     4,
+     42
+    ],
+    "tip": [
+     862,
+     42
+    ],
+    "hold": [
+     430,
+     42
+    ]
+   },
+   "axis": [
+    "nock",
+    "tip"
+   ],
+   "length": 0.5,
+   "attach": {
+    "nocked": {
+     "point": "nock",
+     "target": "bow string pull point",
+     "angle": 0,
+     "follow": "world",
+     "layer": "under-hand"
+    },
+    "hand": {
+     "point": "hold",
+     "angle": 0,
+     "follow": "bone",
+     "layer": "under-hand"
+    },
+    "flight": {
+     "point": "tip",
+     "angle": "velocity",
+     "layer": "over-body"
+    }
+   },
+   "paintedFor": "right"
+  }
+ }
+}

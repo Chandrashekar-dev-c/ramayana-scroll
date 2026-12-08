@@ -17,8 +17,10 @@ screenshots, all rendered by Bhava from the game itself (`source/test/stills.cjs
 
 ![Ramayana Quest](marketing/key-art-16x9.jpg)
 
-`source/` holds the slice's code. Building it needs the Bhava library beside it
-(`BHAVA=path/to/bhava-release node build.mjs`), see `source/README.md`.
+**Painted cast:** `painted/index.html` is the same chapter with the hand-painted Rama and Sita (on GitHub Pages at `/painted/`).
+
+`source/` holds the slice's code. It carries its own copy of the Bhava library in `source/vendor/bhava/`,
+so `cd source && npm install && node build.mjs` builds it; see `source/README.md`.
 
 The game that was here before is kept in git history on the branch `old-ramayana-scroll`
 and on its other branches.

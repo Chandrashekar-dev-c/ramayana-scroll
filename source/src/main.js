@@ -9,6 +9,7 @@
 import * as Bhava from 'bhava/index.js';
 import { World } from 'bhava/bhava-world.js';
 import './cast.js';
+import { paint, painted } from './painted.js';
 import './pieces.js';
 import { LEVELS } from './level.js';
 import { Player, TUNE } from './player.js';
@@ -84,7 +85,8 @@ ui.clock = (s) => world.wait(s);
 const W = world.W;
 
 /* ───────────── cast ───────────── */
-const rama = world.cast('rama', { character: 'fs-rama', x: 150, scale: 0.72 });
+const rama = world.cast('rama', { character: 'pt-rama', x: 150, scale: 0.72 });
+paint(world, rama, 'rama', game);
 rama.expressiveness = 1.2;
 rama.mix({ karuna: 0.45, bhayanaka: 0.35 });
 const player = (game.player = new Player(game, rama));
@@ -202,7 +204,8 @@ async function remember() {
   // the memory opens up around him: pull back enough to see her arrive
   const openShot = D.shot({ on: () => ({ x: (rama.x + 3500) / 2, y: rama.headPos.y + 10 }), zoom: 1.25, dur: 4 });
   await ui.wait(1.8);
-  sita = world.cast('sita', { character: 'fs-sita', x: 3500, scale: 0.7 });
+  sita = world.cast('sita', { character: 'pt-sita', x: 3500, scale: 0.7 });
+  paint(world, sita, 'sita', game);
   sita.face(-1); sita.mix({ hasya: 0.8 });
   world.fadeFigure(sita, 0, 0.86, 1.4);
   await openShot;
@@ -358,6 +361,7 @@ frame.add({ name: 'pre', update(dt) {
 frame.add({ name: 'world', update(dt) { world.frame(dt); } });
 frame.add(world.stage._sys);
 frame.add({ name: 'post', update(dt) { game.director.applyView(); cinema.update(dt, game.T); if (DEBUG) hud(); } });
+window.painted = painted;
 
 let last = performance.now();
 function loop(now) {
@@ -419,7 +423,8 @@ async function poster(name) {
     lightingMood(world, 'fs-memory', { duration: 0.01 });
     cinema.memory(0.6, 0.01); cinema.light = 1.6; cinema.mistK = 0.3;
     world.place.life.push({ type: 'petals', count: 60, colors: ['#fffdf2', '#fff0c8', '#f6d0a0'] });
-    sita = world.cast('sita', { character: 'fs-sita', x: 3836, scale: 0.7 });
+    sita = world.cast('sita', { character: 'pt-sita', x: 3836, scale: 0.7 });
+    paint(world, sita, 'sita', game);
     sita.face(-1); sita.hold('flower'); sita.pose('give'); sita.mix({ hasya: 0.5, shringara: 0.6 });
     rama.mix({ shringara: 0.6, hasya: 0.4 });
     D.reset(); D.snap();

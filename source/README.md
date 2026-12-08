@@ -49,3 +49,8 @@ Needs the library next to this folder (`../bhava-release`, with `npm install` ru
   saves screenshots, and reports the end card's time and falls.
 - `node test/phone.cjs` runs it as a phone in landscape with the CPU slowed 4x and prints frame time and Bhava's work per system.
 - `node test/look.cjs <x> 0 <hour> <weather> [B]` takes a still of any spot.
+
+## Painted cast and the bundled Bhava (Dec 2026)
+- `vendor/bhava/` is the Bhava.js library (the release the slice was built with), so the game builds on its own: `npm install && node build.mjs`. `BHAVA=path/to/bhava` still overrides it.
+- `painted/` holds the painted Rama and Sita (runtime, motion, built rigs, tools); see `painted/README.md`. `review/` builds a page with every painted cel on magenta at its bend limits (`npm run review`).
+- The built painted game is `../painted/index.html` at the repository root. The root `index.html` is still the vector-cast build.
