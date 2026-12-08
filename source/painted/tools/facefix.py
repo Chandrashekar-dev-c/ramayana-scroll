@@ -1,4 +1,4 @@
-import json, os, numpy as np
+import json, numpy as np
 from PIL import Image, ImageDraw
 G=os.path.join(os.path.dirname(os.path.abspath(__file__)), '../rigs/gen')
 fix={}; tiles=[]

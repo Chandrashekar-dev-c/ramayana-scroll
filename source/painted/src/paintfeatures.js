@@ -15,11 +15,15 @@ export const FEATURE_STYLES = {
   sita: {
     ink: '#1f120c', brow: '#2c1b14', browT: 0.11,
     eyeK: 1.25, eyeH: 0.74, irisW: 0.6, irisH: 0.9, irisTop: '#331a0c', irisMid: '#7a4624', irisLow: '#c98a48',
-    lid: 0.12, wing: 0.24, lashes: 3, lowerLash: 0,
+    lid: 0.12, wing: 0.24, lashes: 3, lowerLash: 0, trace: 'sita', traceK: 1.12, clipSkin: 1,
     mouthK: 0.56, mouthLine: 0.032, lip: '#c06e60', tongue: '#e07c78', blush: '222,120,104',
   },
 };
 
+import { EYE_TRACES, EYE_COLOURS, drawTracedEye, eyeFit } from './tracedeyes.js';
+import { drawPaintedEye, paintedEyeFit } from './painteyes.js';
+/** preview switches: hide features not under review */
+export const HIDE = { brows: false, mouth: false };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /** the live face state, read off the hidden Bhava figure */
@@ -130,6 +134,7 @@ function eyeSide(ctx, ex, ey, w, d, st, ST) {
 /* ── brows ── */
 /** a filled brow from its inner end (toward the nose) to its outer end, thick inside, tapering out */
 function brow(ctx, inner, outer, T, colour) {
+  if (HIDE.brows) return;
   const L = Math.hypot(outer[0] - inner[0], outer[1] - inner[1]) || 1;
   const C = [(inner[0] + outer[0]) / 2, (inner[1] + outer[1]) / 2 - L * 0.12];
   ctx.fillStyle = colour; ctx.globalAlpha = 0.95;
@@ -140,6 +145,7 @@ function brow(ctx, inner, outer, T, colour) {
 /* ── mouth ── */
 /** a small anime mouth: closed, a short curved line with soft lip colour; open, a rounded shape with a tongue */
 function mouth(ctx, mx, my, hl, hr, u, st, ST) {
+  if (HIDE.mouth) return;
   const sm = clamp(st.smile, -1, 1.2), mo = st.mOpen, lw = ST.mouthLine * u;
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const Lc = [mx - hl, my - sm * 0.05 * u + st.mAsym * 0.004 * u], Rc = [mx + hr, my - sm * 0.05 * u - st.mAsym * 0.004 * u];
@@ -169,6 +175,30 @@ function mouth(ctx, mx, my, hl, hr, u, st, ST) {
 export function drawFeatures(ctx, F, facing, st, ST) {
   const d = facing === 'left' ? -1 : 1, fit = F.fit;
   ctx.save();
+  let SK = null;
+  if (fit && fit.skin && ST.clipSkin) { SK = F._skin || (F._skin = new Path2D()); if (!SK._made) { fit.skin.forEach((p, i) => (i ? SK.lineTo(p[0], p[1]) : SK.moveTo(p[0], p[1]))); SK.closePath(); SK._made = 1; } }
+  // an eye cut from the painted reference (ST.paintedEyes: { front, frontR, qNear, qFar, side } from makeEye)
+  const painted = (E, i, e, w, mirror, nose) => {
+    const sq = (fit && fit.eyeSq && fit.eyeSq[i]) || 1;
+    F._eyeFit = F._eyeFit || {};
+    const A = SK ? (F._eyeFit[i] || (F._eyeFit[i] = paintedEyeFit(ctx, SK, E, e[0], e[1], w, mirror, nose, ST.traceK, sq))) : { dx: 0, k: 1 };
+    if (typeof window !== 'undefined' && window.__eyefit) window.__eyefit.push([i, A]);
+    ctx.save(); if (SK) ctx.clip(SK);
+    if (st.open < 0.3 && ST.trace && EYE_TRACES[ST.trace]) {
+      // shut (or nearly): the closed lid, an arc traced from the same reference's lash line
+      const TT = EYE_TRACES[ST.trace], key = E.key === 'frontR' ? 'front' : E.key;
+      drawTracedEye(ctx, TT[key], e[0] + A.dx, e[1], w * A.k * (E.key === 'side' ? 1 : 1), mirror ? -E.out : E.out, { ...st, open: 0 }, EYE_COLOURS[ST.trace]);
+    } else drawPaintedEye(ctx, E, e[0] + A.dx, e[1], w * A.k, mirror, st, sq);
+    ctx.restore();
+  };
+  // a traced eye, kept on the skin: the shift/scale is worked out once per cel and eye, at rest
+  const traced = (T, i, e, w, sx, profile) => {
+    F._eyeFit = F._eyeFit || {};
+    const A = SK ? (F._eyeFit[i] || (F._eyeFit[i] = eyeFit(ctx, SK, T, e[0], e[1], w, sx, profile, ST.traceK))) : { dx: 0, k: 1 };
+    if (typeof window !== 'undefined' && window.__eyefit) window.__eyefit.push([i, A]);
+    ctx.save(); if (SK) ctx.clip(SK);
+    drawTracedEye(ctx, T, e[0] + sx * A.dx * w, e[1], w * A.k, sx, st, EYE_COLOURS[ST.trace]); ctx.restore();
+  };
   const up = (p, k) => [p[0], p[1] + k];
   const by = st.browY * 0.03 * (F.u || 40);
   if (F.profile) {
@@ -176,7 +206,11 @@ export function drawFeatures(ctx, F, facing, st, ST) {
     const w = (fit ? fit.eyeW[0] : u * 0.3) * ST.eyeK;
     const br = fit ? fit.brows[0] : [[e[0] + d * 0.2 * u, e[1] - 0.35 * u], [e[0] - d * 0.24 * u, e[1] - 0.33 * u]];
     brow(ctx, up(br[0], by - st.browInner * 0.02 * u), up(br[1], by), ST.browT * 2 * (fit ? fit.eyeW[0] * 1.5 : u * 0.5), ST.brow);
-    eyeSide(ctx, e[0], e[1], w, d, st, ST);
+    const TR = ST.trace && EYE_TRACES[ST.trace];
+    const PE = ST.paintedEyes;
+    if (PE) painted(PE.side, 0, e, (fit ? fit.eyeW[0] : u * 0.3) * ST.traceK, d < 0, d);
+    else if (TR) traced(TR.side, 0, e, (fit ? fit.eyeW[0] : u * 0.3) * ST.traceK, d, true);
+    else eyeSide(ctx, e[0], e[1], w, d, st, ST);
     const mp = fit ? fit.mouthPts : [[m[0] - d * 0.2 * u, m[1]], m];
     const front = mp[mp.length - 1], back = mp[0], len = Math.abs(front[0] - back[0]) * ST.mouthK * 1.25 * clamp(st.mWidth, 0.6, 1.3);
     if (!F.ownMouth || st.mOpen > 0.08) {
@@ -194,7 +228,14 @@ export function drawFeatures(ctx, F, facing, st, ST) {
     let br = fit ? fit.brows[i] : [[e[0] - out * 0.25 * u, e[1] - 0.36 * u], [e[0] + out * 0.38 * u, e[1] - 0.33 * u]];
     if (far) br = [[br[0][0] + (br[1][0] - br[0][0]) * 0.25, br[0][1] + (br[1][1] - br[0][1]) * 0.25], br[1]]; // keep the far brow off the tilak
     brow(ctx, up(br[0], by + asym - st.browInner * 0.022 * u), up(br[1], by + asym), ST.browT * 2 * (fit ? fit.eyeW[d > 0 ? 0 : 1] : u * 0.5) * (far ? 0.85 : 1), ST.brow);
-    eye(ctx, e[0], e[1], w, out, st, ST, far ? 0.86 : 1);
+    const TR = ST.trace && EYE_TRACES[ST.trace];
+    const PE = ST.paintedEyes;
+    if (PE) {
+      // which painted eye, and flipped or not: the reference's left eye has its outer corner at the left
+      const Ep = q ? (far ? PE.qFar : PE.qNear) : (i === 0 ? PE.front : PE.frontR);
+      painted(Ep, i, e, (fit ? fit.eyeW[i] : u * 0.5) * ST.traceK, Ep.out !== out, -out);
+    } else if (TR) traced(q ? (far ? TR.qFar : TR.qNear) : TR.front, i, e, (fit ? fit.eyeW[i] : u * 0.5) * ST.traceK, out, false);
+    else eye(ctx, e[0], e[1], w, out, st, ST, far ? 0.86 : 1);
   });
   const mp = fit ? fit.mouthPts : [[F.mouth[0] - u * 0.3, F.mouth[1]], F.mouth, [F.mouth[0] + u * 0.3, F.mouth[1]]];
   const k = ST.mouthK * clamp(st.mWidth, 0.6, 1.35);
