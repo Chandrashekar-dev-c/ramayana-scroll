@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Jasmine Thread — pixel art</title>
+<meta name="claude:search" content="A side-scrolling pixel-art forest level from dawn mist to sunrise, shown without characters as a look test. Walk through it with arrow keys, on-screen buttons or by dragging, or let it walk on its own. Lit pixel art with parallax layers, mist, water and drifting leaves.">
+<style>
+  /* The renderer draws the low-res frame at the largest whole-number scale that fits the canvas, letterboxed,
+     at device-pixel resolution. The canvas only has to fill the window; no fonts, no external files. */
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas {
+    display: block; width: 100vw; height: 100vh; outline: none;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+  }
+  #err { z-index: 9; position: fixed; left: 8px; bottom: 8px; color: #e66; font: 12px/1.4 monospace; white-space: pre-wrap; }
+  .ctl { position: fixed; bottom: 14px; width: 64px; height: 64px; border-radius: 50%; border: 2px solid #F2E6D0;
+    background: rgba(58,43,36,.55); color: #F9F4E8; font: 26px/60px sans-serif; text-align: center; user-select: none;
+    -webkit-user-select: none; touch-action: none; z-index: 5; }
+  #bl { left: 16px; } #br { left: 92px; } #bp { right: 16px; font-size: 22px; }
+  #help { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 8px;
+    background: rgba(58,43,36,.7); color: #F9F4E8; font: 14px/1.4 sans-serif; text-align: center; transition: opacity 1.2s; z-index: 5; pointer-events: none; }
+  #help.fade { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="pixelcore view"></canvas>
+<pre id="err"></pre>
+<div id="load" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#F2E6D0;font:16px sans-serif;background:#3A2B24;z-index:4">Painting the forest…</div>
+<div id="help">Walk: hold ◀ ▶ (or ← → / A D), or drag the picture.<br>⏯ (or Space) walks on its own.</div>
+<div class="ctl" id="bl">◀</div><div class="ctl" id="br">▶</div><div class="ctl" id="bp">⏯</div>
+<script>
+  // WebGL2 missing or a startup error: say so on the page instead of a black screen.
+  const show = (m) => { const l = document.getElementById('load'); const t = 'Could not start: ' + String(m).split('\n')[0].slice(0, 200); if (l) l.textContent = t; else document.getElementById('err').textContent = t; };
+  addEventListener('error', (e) => show(e.message || e));
+  addEventListener('unhandledrejection', (e) => show(e.reason && e.reason.message || e.reason));
+  addEventListener('DOMContentLoaded', () => { try { const c = document.createElement('canvas'); if (!c.getContext('webgl2')) show('this browser gave the page no WebGL2 (the pixel engine needs it)'); } catch (x) { show(x); } });
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# The site is the prebuilt pages: index.html at the root and painted/index.html (painted cast); nothing to build.
+# The site is the prebuilt pages: index.html at the root, painted/index.html (painted cast) and pixel/index.html (pixel-art look test); nothing to build.
 on:
   push:
     branches: [master]
@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Collect the site
-        run: mkdir -p _site && cp -r index.html sw.js marketing painted _site/ && touch _site/.nojekyll
+        run: mkdir -p _site && cp -r index.html sw.js marketing painted pixel _site/ && touch _site/.nojekyll
       - uses: actions/configure-pages@v5
         with:
           enablement: true
